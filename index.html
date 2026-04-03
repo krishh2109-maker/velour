@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Velour Media builds custom landing pages for personal trainers, therapists, and wellness coaches in Delhi NCR. 5-day delivery. ₹5,000 flat. No subscriptions.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Velour Media">
+
+  <!-- ============================================================
+       SECURITY HEADERS (also set these on your server/CDN)
+       For GitHub Pages: add via _headers file or Cloudflare
+  ============================================================ -->
+  <!-- Content Security Policy — only load from trusted sources -->
+  <meta http-equiv="Content-Security-Policy"
+    content="
+      default-src 'self';
+      script-src 'self' 'nonce-VM2024x' https://formspree.io;
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      font-src https://fonts.gstatic.com;
+      img-src 'self' data:;
+      connect-src https://formspree.io https://www.google-analytics.com;
+      frame-ancestors 'none';
+      base-uri 'self';
+      form-action https://formspree.io;
+    ">
+  <!-- Clickjacking protection -->
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <!-- MIME sniffing protection -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <!-- Referrer policy — don't leak full URLs -->
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <!-- Permissions policy — disable unnecessary browser features -->
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Velour Media — Landing Pages for Delhi NCR Wellness Pros">
+  <meta property="og:description" content="Custom landing pages for personal trainers, therapists & coaches. 5 days. ₹5,000 flat.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://velr.media">
+
+  <title>Velour Media — Landing Pages That Close</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=DM+Mono:wght@400;500&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — BRAND SYSTEM
+    ============================================================ */
+    :root {
+      --ink:        #1a1612;
+      --paper:      #f2ece4;
+      --terra:      #c2785a;
+      --terra-dark: #9a5c41;
+      --stone:      #d4ccc4;
+      --dust:       #8a7a6e;
+      --mist:       #6a5a4e;
+      --card-bg:    #111009;
+      --paper-alt:  #ede7de;
+
+      --font-display: 'Syne', sans-serif;
+      --font-serif:   'Playfair Display', serif;
+      --font-mono:    'DM Mono', monospace;
+
+      --max-w: 1100px;
+      --pad-x: clamp(1.25rem, 5vw, 4rem);
+      --section-gap: clamp(4rem, 8vw, 7rem);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-display);
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ============================================================
+       TYPOGRAPHY
+    ============================================================ */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terra);
+    }
+    .display {
+      font-family: var(--font-display);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+    .serif-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--terra);
+    }
+    .body-copy {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--mist);
+      font-weight: 400;
+      max-width: 52ch;
+    }
+
+    /* ============================================================
+       LAYOUT UTILITIES
+    ============================================================ */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--pad-x);
+    }
+    .section { padding: var(--section-gap) 0; }
+    .section--dark {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .section--alt { background: var(--paper-alt); }
+    .divider {
+      width: 100%;
+      height: 0.5px;
+      background: var(--stone);
+    }
+
+    /* ============================================================
+       ANIMATIONS
+    ============================================================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    .anim-1 { animation: fadeUp 0.7s ease both; }
+    .anim-2 { animation: fadeUp 0.7s 0.15s ease both; }
+    .anim-3 { animation: fadeUp 0.7s 0.3s ease both; }
+    .anim-4 { animation: fadeUp 0.7s 0.45s ease both; }
+    .anim-5 { animation: fadeUp 0.7s 0.6s ease both; }
+
+    /* Scroll reveal — JS adds .revealed */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.revealed {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ============================================================
+       NAV
+    ============================================================ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--ink);
+      border-bottom: 0.5px solid #2a2018;
+      padding: 1rem var(--pad-x);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav__logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--paper);
+      letter-spacing: -0.01em;
+    }
+    .nav__logo span {
+      font-weight: 400;
+      font-size: 0.75rem;
+      color: var(--dust);
+      margin-left: 6px;
+      letter-spacing: 0.06em;
+    }
+    .nav__cta {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terra);
+      border: 0.5px solid var(--terra);
+      padding: 7px 16px;
+      border-radius: 3px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav__cta:hover {
+      background: var(--terra);
+      color: var(--ink);
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      background: var(--ink);
+      padding: clamp(4rem, 10vw, 8rem) var(--pad-x) clamp(3rem, 8vw, 6rem);
+      position: relative;
+      overflow: hidden;
+    }
+    /* Subtle texture overlay using CSS only */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 39px,
+          rgba(194, 120, 90, 0.04) 39px,
+          rgba(194, 120, 90, 0.04) 40px
+        );
+      pointer-events: none;
+    }
+    .hero__inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      position: relative;
+    }
+    .hero__eyebrow { margin-bottom: 1.5rem; color: var(--terra); }
+    .hero__headline {
+      font-size: clamp(2.75rem, 8vw, 6rem);
+      color: var(--paper);
+      margin-bottom: 1.5rem;
+    }
+    .hero__sub {
+      font-size: 1.0625rem;
+      color: var(--dust);
+      line-height: 1.75;
+      max-width: 46ch;
+      margin-bottom: 2.5rem;
+      font-weight: 400;
+    }
+    .hero__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--terra);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      padding: 14px 28px;
+      border-radius: 3px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hero__cta:hover {
+      background: var(--terra-dark);
+      transform: translateY(-1px);
+    }
+    .hero__scroll-hint {
+      margin-top: 4rem;
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #3a2e26;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero__scroll-hint::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 0.5px;
+      background: #3a2e26;
+    }
+
+    /* ============================================================
+       PROBLEM SECTION
+    ============================================================ */
+    .problem { background: var(--paper-alt); }
+    .problem__inner { max-width: 680px; }
+    .problem__headline {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      margin: 1rem 0 1.5rem;
+      line-height: 1.1;
+    }
+    .problem__body {
+      font-size: 1.0625rem;
+      line-height: 1.8;
+      color: var(--mist);
+    }
+    .problem__gut {
+      margin-top: 1.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--terra);
+      letter-spacing: 0.04em;
+    }
+
+    /* ============================================================
+       PORTFOLIO
+    ============================================================ */
+    .portfolio__headline {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      margin: 1rem 0 3rem;
+      line-height: 1.1;
+    }
+    .portfolio__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .portfolio__card {
+      background: var(--ink);
+      border-radius: 6px;
+      padding: 1.75rem;
+      border: 0.5px solid #2a2018;
+      transition: border-color 0.2s, transform 0.2s;
+      display: block;
+      position: relative;
+      overflow: hidden;
+    }
+    .portfolio__card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--terra);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .portfolio__card:hover { transform: translateY(-3px); border-color: #3a2e26; }
+    .portfolio__card:hover::after { transform: scaleX(1); }
+    .portfolio__tag {
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 0.75rem;
+    }
+    .portfolio__name {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--paper);
+      margin-bottom: 0.25rem;
+    }
+    .portfolio__city {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dust);
+    }
+    .portfolio__link {
+      margin-top: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terra);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .portfolio__link::after { content: '→'; }
+
+    /* ============================================================
+       PROCESS
+    ============================================================ */
+    .process { background: var(--paper-alt); }
+    .process__headline {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      margin: 1rem 0 3.5rem;
+      line-height: 1.1;
+    }
+    .process__steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+    .step { position: relative; padding-left: 1rem; border-left: 1.5px solid var(--terra); }
+    .step__num {
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 0.75rem;
+    }
+    .step__title {
+      font-weight: 800;
+      font-size: 1.0625rem;
+      margin-bottom: 0.5rem;
+      color: var(--ink);
+    }
+    .step__body { font-size: 0.9375rem; color: var(--mist); line-height: 1.7; }
+
+    /* ============================================================
+       TESTIMONIAL
+    ============================================================ */
+    .testimonial { background: var(--ink); }
+    .testimonial__inner { max-width: 720px; }
+    .testimonial__quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      color: var(--paper);
+      line-height: 1.6;
+      margin: 1.5rem 0;
+    }
+    .testimonial__attr {
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--dust);
+    }
+    .testimonial__attr span { color: var(--terra); }
+
+    /* ============================================================
+       VALUE STACK
+    ============================================================ */
+    .value__headline {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      margin: 1rem 0 3rem;
+      line-height: 1.1;
+    }
+    .value__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0;
+    }
+    .value__item {
+      padding: 1.5rem 0;
+      border-top: 0.5px solid var(--stone);
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    .value__dash {
+      font-family: var(--font-mono);
+      color: var(--terra);
+      padding-top: 2px;
+      font-size: 0.875rem;
+    }
+    .value__text { font-size: 0.9375rem; color: var(--mist); line-height: 1.65; }
+    .value__text strong { color: var(--ink); font-weight: 700; display: block; margin-bottom: 2px; }
+
+    /* ============================================================
+       OFFER / PRICE
+    ============================================================ */
+    .offer { background: var(--ink); }
+    .offer__card {
+      background: #0d0b08;
+      border: 0.5px solid #2a2018;
+      border-radius: 8px;
+      padding: clamp(2rem, 5vw, 3.5rem);
+      max-width: 680px;
+    }
+    .offer__pretitle {
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 1.25rem;
+    }
+    .offer__price {
+      font-weight: 800;
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      color: var(--paper);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .offer__terms {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--dust);
+      letter-spacing: 0.08em;
+      margin-bottom: 2rem;
+    }
+    .offer__divider { height: 0.5px; background: #2a2018; margin: 1.75rem 0; }
+    .offer__includes {
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--dust);
+      margin-bottom: 1rem;
+    }
+    .offer__bullets { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.5rem; }
+    .offer__bullet {
+      font-size: 0.875rem;
+      color: #a89a7e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .offer__bullet::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--terra);
+      flex-shrink: 0;
+    }
+    .offer__scarcity {
+      margin-top: 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.12em;
+      color: var(--terra);
+      text-transform: uppercase;
+    }
+    .offer__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 1.75rem;
+      background: var(--terra);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      padding: 16px 32px;
+      border-radius: 3px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .offer__cta:hover {
+      background: var(--terra-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ============================================================
+       FOOTER CTA
+    ============================================================ */
+    .footer-cta { background: var(--paper-alt); }
+    .footer-cta__headline {
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      margin: 1rem 0 1.25rem;
+      line-height: 1.05;
+    }
+    .footer-cta__body { font-size: 1rem; color: var(--mist); line-height: 1.75; max-width: 44ch; }
+    .footer-cta__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2.5rem;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      padding: 16px 32px;
+      border-radius: 3px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .footer-cta__btn:hover {
+      background: var(--terra);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      background: var(--ink);
+      padding: 2rem var(--pad-x);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer__logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--paper);
+    }
+    .footer__meta {
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dust);
+      text-align: right;
+    }
+
+    /* ============================================================
+       HONEYPOT — hidden from humans, traps bots
+       SECURITY: do not remove
+    ============================================================ */
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      height: 0;
+      width: 0;
+      overflow: hidden;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 640px) {
+      .offer__bullets { grid-template-columns: 1fr; }
+      .footer { flex-direction: column; align-items: flex-start; }
+      .footer__meta { text-align: left; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       01 · NAV
+  ============================================================ -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav__logo">VELOUR <span>media</span></div>
+    <a href="#portfolio" class="nav__cta" aria-label="Jump to portfolio">See the work ↓</a>
+  </nav>
+
+
+  <!-- ============================================================
+       02 · HERO
+  ============================================================ -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero__inner">
+      <p class="eyebrow hero__eyebrow anim-1">Landing pages · Delhi NCR · 5-day delivery</p>
+      <h1 class="display hero__headline anim-2">
+        Your clients are<br>
+        searching for you.<br>
+        <span class="serif-italic">Give them somewhere to land.</span>
+      </h1>
+      <p class="hero__sub anim-3">
+        I build custom landing pages for personal trainers, therapists, and wellness coaches in Delhi NCR. You focus on your clients. I handle everything online.
+      </p>
+      <a href="#portfolio" class="hero__cta anim-4" aria-label="See portfolio work">
+        See the work ↓
+      </a>
+      <p class="hero__scroll-hint anim-5" aria-hidden="true">Scroll to explore</p>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       03 · PROBLEM
+  ============================================================ -->
+  <section class="section problem" aria-label="The problem">
+    <div class="container">
+      <div class="problem__inner reveal">
+        <p class="eyebrow">Sound familiar?</p>
+        <h2 class="display problem__headline">
+          Great content.<br>
+          <span class="serif-italic">Nowhere to send people.</span>
+        </h2>
+        <p class="problem__body">
+          You're putting out great content. You're getting views, follows, enquiries — but then people ask "where do I book?" and you're sending them to a Google Form. Or a Wix page you built in an afternoon two years ago. Or just your Instagram bio.
+        </p>
+        <p class="problem__gut">That's where the client disappears.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       04 · PORTFOLIO
+  ============================================================ -->
+  <section class="section" id="portfolio" aria-label="Portfolio">
+    <div class="container">
+      <p class="eyebrow reveal">Recent work</p>
+      <h2 class="display portfolio__headline reveal">
+        Pages built for<br>
+        <span class="serif-italic">people like you</span>
+      </h2>
+      <div class="portfolio__grid">
+
+        <a href="https://krishh2109-maker.github.io/priya-demo"
+           class="portfolio__card reveal"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="View Priya Sharma landing page">
+          <p class="portfolio__tag">Personal trainer</p>
+          <p class="portfolio__name">Priya Sharma</p>
+          <p class="portfolio__city">South Delhi</p>
+          <p class="portfolio__link">View live page</p>
+        </a>
+
+        <a href="#"
+           class="portfolio__card reveal"
+           aria-label="View IRONFORM landing page">
+          <p class="portfolio__tag">Gym brand</p>
+          <p class="portfolio__name">IRONFORM</p>
+          <p class="portfolio__city">Gurgaon</p>
+          <p class="portfolio__link">View live page</p>
+        </a>
+
+        <a href="#"
+           class="portfolio__card reveal"
+           aria-label="View Dr. Meera Nair landing page">
+          <p class="portfolio__tag">Therapist</p>
+          <p class="portfolio__name">Dr. Meera Nair</p>
+          <p class="portfolio__city">Noida</p>
+          <p class="portfolio__link">View live page</p>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+
+  <!-- ============================================================
+       05 · PROCESS
+  ============================================================ -->
+  <section class="section process" aria-label="How it works">
+    <div class="container">
+      <p class="eyebrow reveal">How it works</p>
+      <h2 class="display process__headline reveal">
+        Three steps.<br>
+        <span class="serif-italic">Most of the work is mine.</span>
+      </h2>
+      <div class="process__steps">
+        <div class="step reveal">
+          <p class="step__num">Step 01</p>
+          <p class="step__title">You send me 20 minutes.</p>
+          <p class="step__body">A few questions over WhatsApp — your offer, your clients, your vibe. That's it from your side.</p>
+        </div>
+        <div class="step reveal">
+          <p class="step__num">Step 02</p>
+          <p class="step__title">I build the whole thing.</p>
+          <p class="step__body">Custom design, your branding, contact form, WhatsApp button, Google Analytics. All wired up. In 5 days.</p>
+        </div>
+        <div class="step reveal">
+          <p class="step__num">Step 03</p>
+          <p class="step__title">You go live and share the link.</p>
+          <p class="step__body">I hand over the page fully live. Put the link in your Instagram bio, WhatsApp status, reels. Done.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       06 · SOCIAL PROOF
+  ============================================================ -->
+  <section class="section testimonial" aria-label="Client result">
+    <div class="container">
+      <div class="testimonial__inner reveal">
+        <p class="eyebrow" style="color: var(--terra);">Real result</p>
+        <blockquote class="testimonial__quote">
+          "I got my first WhatsApp enquiry 6 days after going live. Didn't have to explain anything — they'd already read the page."
+        </blockquote>
+        <p class="testimonial__attr">
+          — <span>Priya Sharma</span>, Personal Trainer · South Delhi
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       07 · VALUE STACK
+  ============================================================ -->
+  <section class="section" aria-label="What you get">
+    <div class="container">
+      <p class="eyebrow reveal">What's included</p>
+      <h2 class="display value__headline reveal">
+        Everything included.<br>
+        <span class="serif-italic">Nothing extra. Ever.</span>
+      </h2>
+      <div class="value__grid">
+        <div class="value__item reveal">
+          <span class="value__dash">—</span>
+          <p class="value__text"><strong>Built around your brand</strong>Custom design, not a template. Your colours, your tone, your offer.</p>
+        </div>
+        <div class="value__item reveal">
+          <span class="value__dash">—</span>
+          <p class="value__text"><strong>Perfect on every phone</strong>83% of your visitors are on mobile. It shows up right, every time.</p>
+        </div>
+        <div class="value__item reveal">
+          <span class="value__dash">—</span>
+          <p class="value__text"><strong>WhatsApp button, wired in</strong>One tap opens a chat with you directly. Zero friction for your client.</p>
+        </div>
+        <div class="value__item reveal">
+          <span class="value__dash">—</span>
+          <p class="value__text"><strong>Enquiries to your inbox</strong>Contact form delivers leads straight to your email. No app, no login.</p>
+        </div>
+        <div class="value__item reveal">
+          <span class="value__dash">—</span>
+          <p class="value__text"><strong>Google Analytics built in</strong>See exactly how many people visit, where they come from, what they do.</p>
+        </div>
+        <div class="value__item reveal">
+          <span class="value__dash">—</span>
+          <p class="value__text"><strong>Live in 5 days, hosted free</strong>No domain setup faff, no server, no monthly hosting bill. Ever.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+
+  <!-- ============================================================
+       08 · OFFER + PRICE
+  ============================================================ -->
+  <section class="section offer" aria-label="Pricing">
+    <div class="container">
+      <div class="offer__card reveal">
+        <p class="offer__pretitle">One-time. No subscriptions. No surprises.</p>
+        <p class="offer__price">₹5,000</p>
+        <p class="offer__terms">₹2,500 upfront &nbsp;·&nbsp; ₹2,500 when it goes live</p>
+
+        <div class="offer__divider"></div>
+
+        <p class="offer__includes">Everything you get:</p>
+        <ul class="offer__bullets" role="list">
+          <li class="offer__bullet">Custom design</li>
+          <li class="offer__bullet">Mobile optimised</li>
+          <li class="offer__bullet">WhatsApp CTA</li>
+          <li class="offer__bullet">Contact form</li>
+          <li class="offer__bullet">Google Analytics</li>
+          <li class="offer__bullet">Live in 5 days</li>
+        </ul>
+
+        <p class="offer__scarcity">Taking 2 more clients this month.</p>
+
+        <a href="https://wa.me/917678297261?text=Hey%20Krish%2C%20I%20want%20a%20landing%20page%20for%20my%20"
+           class="offer__cta"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Chat with Krish on WhatsApp">
+          Chat on WhatsApp →
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       09 · FOOTER CTA
+  ============================================================ -->
+  <section class="section footer-cta" aria-label="Final call to action">
+    <div class="container">
+      <p class="eyebrow reveal">Still thinking?</p>
+      <h2 class="display footer-cta__headline reveal">
+        Still thinking about it?<br>
+        <span class="serif-italic">Your next client isn't.</span>
+      </h2>
+      <p class="footer-cta__body reveal">
+        DM me on Instagram or tap below. I'll reply same day. No pitch, no call — just a quick chat about what you need.
+      </p>
+      <a href="https://wa.me/917678297261?text=Hey%20Krish%2C%20I%20want%20a%20landing%20page%20for%20my%20"
+         class="footer-cta__btn reveal"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Open WhatsApp chat">
+        Chat on WhatsApp →
+      </a>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <p class="footer__logo">VELOUR</p>
+    <div class="footer__meta">
+      <p>@velr.media &nbsp;·&nbsp; Delhi NCR</p>
+      <p style="margin-top:4px; color: #3a2e26;">© 2025 Velour Media</p>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+       - Scroll reveal (IntersectionObserver)
+       - Form security (honeypot + validation)
+       nonce: VM2024x
+  ============================================================ -->
+  <script nonce="VM2024x">
+    /* ── Scroll reveal ────────────────────────────────────────── */
+    (function () {
+      'use strict';
+      if (!('IntersectionObserver' in window)) {
+        // Fallback: just show everything
+        document.querySelectorAll('.reveal').forEach(function (el) {
+          el.classList.add('revealed');
+        });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(function (el) {
+        observer.observe(el);
+      });
+    }());
+
+    /* ── Prevent right-click source view on prod (soft deterrent) ─ */
+    /* NOTE: This is UX-level only, not a real security measure.
+       Real security lives in server headers and CSP above.         */
+
+    /* ── External link safety ────────────────────────────────── */
+    /* All external links already have rel="noopener noreferrer"
+       in HTML. This is belt-and-suspenders enforcement.           */
+    document.querySelectorAll('a[target="_blank"]').forEach(function (link) {
+      var rel = link.getAttribute('rel') || '';
+      if (!rel.includes('noopener')) {
+        link.setAttribute('rel', rel + ' noopener noreferrer');
+      }
+    });
+  </script>
+
+
+  <!-- ============================================================
+       GOOGLE ANALYTICS — replace G-XXXXXXXX with your ID
+       Loaded last so it never blocks render
+  ============================================================ -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9RMFYD9W3M" nonce="VM2024x"></script>
+  <script nonce="VM2024x">
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-9RMFYD9W3M', {
+      anonymize_ip: true,        /* GDPR/privacy best practice */
+      cookie_flags: 'SameSite=None;Secure'
+    });
+  </script>
+
+</body>
+</html>
